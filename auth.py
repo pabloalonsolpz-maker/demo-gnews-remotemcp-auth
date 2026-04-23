@@ -34,8 +34,10 @@ class AuthMiddleware(BaseHTTPMiddleware):
 
         try:
             auth_header = request.headers.get("Authorization")
-            if not auth_header or not auth_header.startswith("Bearer "):
-                raise HTTPException(status_code=401, detail="Missing or invalid authorization header")
+            if not auth_header:
+                raise HTTPException(status_code=401, detail="Missing authorization header")
+            elif not auth_header.startswith("Bearer "):
+                raise HTTPException(status_code=401, detail="Invalid authorization header format")
 
             token = auth_header.split(" ")[1]
 
